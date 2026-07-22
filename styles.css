@@ -745,6 +745,34 @@ a:hover {
   gap: 1.25rem;
 }
 
+.b2b-agents-section {
+  margin-bottom: 1.75rem;
+}
+
+.b2b-agent-grid {
+  margin-top: 0.25rem;
+}
+
+button.b2b-agent-card {
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+}
+
+.b2b-agent-card.selected {
+  border-color: rgba(153, 69, 255, 0.65);
+  background: rgba(153, 69, 255, 0.1);
+  box-shadow: 0 0 24px rgba(153, 69, 255, 0.35), var(--shadow);
+  transform: translateY(-2px);
+}
+
+.b2b-agent-card.selected .category {
+  color: var(--green);
+}
+
 .b2b-col {
   display: flex;
   flex-direction: column;

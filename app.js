@@ -80,6 +80,11 @@
     activeAgent: null,
     depositSol: 0,
     apiKey: "",
+    b2bAgent: {
+      id: "b2b-email",
+      name: "Email Generator Agent API",
+      priceUsd: 0.001,
+    },
   };
 
   // ─── DOM ──────────────────────────────────────────────────
@@ -547,25 +552,42 @@
     const hay = `${id} ${name} ${cat}`;
 
     if (/code|bug|review|auditor/.test(hay) || cat === "code") return "code";
-    if (/cold-email|email/.test(hay) || (cat === "writing" && /email|cold/.test(hay))) {
+    if (
+      /cold-email|email/.test(hay) ||
+      (cat === "writing" && /email|cold/.test(hay)) ||
+      id === "agent-cold-email"
+    ) {
       return "email";
     }
-    if (/sales|copy|social|marketing|growth|summar|research/.test(hay) || cat === "marketing") {
-      return "sales";
-    }
-    if (cat === "writing") return "email";
-    return "email";
+    // Sales / Social / Summarizer / custom → specialized "other"
+    return "other";
   }
 
   function getAgentSystemPrompt(agent) {
     const kind = resolveAgentKind(agent);
     if (kind === "code") {
-      return "You are a Senior Code Reviewer. Analyze code bugs, security issues, and provide optimized code snippets. NEVER output an email.";
+      return "You are a Senior Code Auditor. Directly analyze the code, highlight bugs, and provide optimized code snippets. Output ONLY the code review directly.";
     }
-    if (kind === "sales") {
-      return "You are a Sales Copywriter. Output punchy high-converting sales text.";
+    if (kind === "email") {
+      return "You are an Email Writer AI. Write the exact ready-to-send email (Subject and Body) based on the request. Do NOT explain yourself, do NOT give guidelines, do NOT write meta-responses. Output ONLY the final email directly.";
     }
-    return "You are an Email Writer AI. Output ONLY the ready-to-send email with Subject and Body in Georgian. NEVER explain yourself or give instructions.";
+    return "You are a specialized AI agent. Directly deliver the final requested result with zero explanation or introductory sentences.";
+  }
+
+  /** Strip common model chatter so Agent Output stays final-only */
+  function stripMetaPreamble(text) {
+    if (!text || typeof text !== "string") return text;
+    let out = text.trim();
+    // Remove leading meta lines the models sometimes prepend
+    out = out.replace(
+      /^(sure[!.,]?\s*|of course[!.,]?\s*|here(?:'s| is)(?: the)?(?: final)?(?: email| review| result| output| response)?[:\s]*|absolutely[!.,]?\s*|i(?:'| a)?m (?:happy|glad) to (?:help|assist)[.!]?\s*)+/gi,
+      ""
+    );
+    out = out.replace(
+      /^(as an? (?:ai|email writer|code|senior|specialized)[^\n]*\n+)/i,
+      ""
+    );
+    return out.trim();
   }
 
   /**
@@ -609,9 +631,9 @@
       ].join("\n");
     }
 
-    if (kind === "sales") {
+    if (kind === "other") {
       return [
-        `# Sales Copy`,
+        `# Result`,
         ``,
         `## Hook`,
         `Stop paying $20/mo for tools you use twice.`,
@@ -690,16 +712,17 @@
 
   /**
    * Call OpenRouter after successful Devnet payment (via CORS proxy).
-   * System prompt is routed from the active agent. Solana logic untouched.
+   * Payload: system = active agent role, user = prompt. Solana untouched.
    */
   async function fetchOpenRouterResponse(userPrompt, agent) {
+    const active = agent || state.activeAgent;
     const promptInput =
       (typeof userPrompt === "string" && userPrompt.trim()) ||
       document.querySelector("#run-prompt")?.value?.trim() ||
       document.querySelector("textarea")?.value?.trim() ||
       "დაწერე ელფოსტა მეგობრისთვის";
 
-    const systemPrompt = getAgentSystemPrompt(agent || state.activeAgent);
+    const dynamicSystemPrompt = getAgentSystemPrompt(active);
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 12_000);
@@ -719,7 +742,7 @@
           body: JSON.stringify({
             model: "meta-llama/llama-3.3-70b-instruct:free",
             messages: [
-              { role: "system", content: systemPrompt },
+              { role: "system", content: dynamicSystemPrompt },
               { role: "user", content: promptInput },
             ],
           }),
@@ -742,8 +765,9 @@
         throw new Error(apiMsg);
       }
 
-      if (data?.choices?.[0]?.message?.content) {
-        return String(data.choices[0].message.content).trim();
+      const content = data?.choices?.[0]?.message?.content;
+      if (content != null && String(content).trim()) {
+        return stripMetaPreamble(String(content));
       }
 
       throw new Error("Invalid API response format");
@@ -944,7 +968,8 @@
   }
 
   async function handleSimulate() {
-    const perRequestUsd = 0.001;
+    const agentName = state.b2bAgent?.name || "Email Generator Agent API";
+    const perRequestUsd = Number(state.b2bAgent?.priceUsd) || 0.001;
     const perRequestSol = perRequestUsd / SOL_USD_RATE;
     const count = 10;
     const totalSol = perRequestSol * count;
@@ -952,29 +977,59 @@
     if (state.depositSol < totalSol) {
       toast("Insufficient prepaid balance — top up first", "error");
       appendTerminal(
-        `[HTTP 402 Payment Required — need $${(perRequestUsd * count).toFixed(3)} · balance $${solToUsd(state.depositSol)}]`
+        `[HTTP 402 Payment Required — ${agentName} needs $${(perRequestUsd * count).toFixed(3)} · balance $${solToUsd(state.depositSol)}]`
       );
       return;
     }
 
     els.btnSimulate.disabled = true;
-    appendTerminal(`▶ Simulating ${count} chatbot requests @ $${perRequestUsd} each…`);
+    appendTerminal(
+      `▶ Simulating ${count} executions for ${agentName} @ $${perRequestUsd.toFixed(3)} each…`
+    );
 
     for (let i = 1; i <= count; i++) {
       await delay(180);
       state.depositSol = Math.max(0, state.depositSol - perRequestSol);
       renderDeposit();
       appendTerminal(
-        `[HTTP 200 OK — x402 Payment Handled (−$${perRequestUsd.toFixed(3)})] req #${i}/10 · bal ${formatSol(state.depositSol)} SOL`
+        `[HTTP 200 OK — x402 Payment Handled (−$${perRequestUsd.toFixed(3)})] ${agentName} · req #${i}/10 · bal ${formatSol(state.depositSol)} SOL`
       );
     }
 
     saveDeposit();
     appendTerminal(
-      `✔ Batch complete. Prepaid balance: ${formatSol(state.depositSol)} SOL (≈ $${solToUsd(state.depositSol)})`
+      `✔ Batch complete for ${agentName}. Prepaid balance: ${formatSol(state.depositSol)} SOL (≈ $${solToUsd(state.depositSol)})`
     );
-    toast("10 chatbot requests settled via x402");
+    toast(`10 ${agentName} calls settled via x402`);
     els.btnSimulate.disabled = false;
+  }
+
+  function updateB2bSimulatorUI() {
+    const name = state.b2bAgent?.name || "Email Generator Agent API";
+    const price = Number(state.b2bAgent?.priceUsd) || 0.001;
+    const nameEl = $("#b2b-sim-agent-name");
+    const priceEl = $("#b2b-sim-price");
+    if (nameEl) nameEl.textContent = name;
+    if (priceEl) priceEl.textContent = price.toFixed(3);
+    if (els.btnSimulate) {
+      els.btnSimulate.textContent = `Simulate 10 Requests ($${price.toFixed(3)} each)`;
+    }
+  }
+
+  function selectB2bAgent(card) {
+    if (!card) return;
+    $$(".b2b-agent-card").forEach((el) => {
+      el.classList.remove("selected");
+      el.setAttribute("aria-selected", "false");
+    });
+    card.classList.add("selected");
+    card.setAttribute("aria-selected", "true");
+    state.b2bAgent = {
+      id: card.dataset.agentId,
+      name: card.dataset.agentName,
+      priceUsd: Number(card.dataset.priceUsd) || 0.001,
+    };
+    updateB2bSimulatorUI();
   }
 
   // ─── Tabs / scroll / reveals ──────────────────────────────
@@ -1073,6 +1128,17 @@
 
     els.btnSimulate.addEventListener("click", () => handleSimulate());
     els.formList.addEventListener("submit", handleListSubmit);
+
+    const b2bGrid = $("#b2b-agent-grid");
+    if (b2bGrid) {
+      b2bGrid.addEventListener("click", (e) => {
+        const card = e.target.closest(".b2b-agent-card");
+        if (card) selectB2bAgent(card);
+      });
+      const preselected = b2bGrid.querySelector(".b2b-agent-card.selected");
+      if (preselected) selectB2bAgent(preselected);
+      else updateB2bSimulatorUI();
+    }
 
     $$(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));

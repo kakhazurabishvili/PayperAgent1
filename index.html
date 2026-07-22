@@ -159,9 +159,50 @@
         <div>
           <p class="eyebrow">Prepaid Micro-Deposit API</p>
           <h2 class="section-title">Ship agentic APIs with<br /><span class="gradient-text">x402 prepaid balance.</span></h2>
-          <p class="section-sub">Top up SOL once. Every chatbot request deducts $0.001 via HTTP 402 payment handling — zero accounts, zero friction.</p>
+          <p class="section-sub">Top up SOL once. Batch-run Email, Code Review, and Chatbot agent APIs via HTTP 402 micropayments — zero accounts, zero friction.</p>
         </div>
       </div>
+
+      <!-- B2B Agent Marketplace (bulk / batch) -->
+      <section class="b2b-agents-section reveal" id="b2b-agents">
+        <header class="section-head">
+          <p class="eyebrow">Bulk / Batch Executions</p>
+          <h3 class="section-title" style="font-size:1.35rem">Select an Agent API</h3>
+          <p class="section-sub">Choose an agent for prepaid batch runs. Price per request is deducted from your deposit balance.</p>
+        </header>
+        <div class="agent-grid b2b-agent-grid" id="b2b-agent-grid" role="listbox" aria-label="B2B agent APIs">
+          <button type="button" class="glass-card agent-card b2b-agent-card selected" role="option" aria-selected="true"
+            data-agent-id="b2b-email" data-agent-name="Email Generator Agent API" data-price-usd="0.001">
+            <span class="category">✉️ Email API</span>
+            <h3>Email Generator Agent API</h3>
+            <p class="desc">Bulk-generate ready-to-send emails via prepaid x402 requests.</p>
+            <div class="price-row">
+              <span class="price-tag">$0.001 / request</span>
+              <span class="payout-tag">Batch ready</span>
+            </div>
+          </button>
+          <button type="button" class="glass-card agent-card b2b-agent-card" role="option" aria-selected="false"
+            data-agent-id="b2b-code" data-agent-name="Code Reviewer Agent API" data-price-usd="0.002">
+            <span class="category">🧑‍💻 Code API</span>
+            <h3>Code Reviewer Agent API</h3>
+            <p class="desc">Run security &amp; bug analysis at scale against your prepaid balance.</p>
+            <div class="price-row">
+              <span class="price-tag">$0.002 / request</span>
+              <span class="payout-tag">Batch ready</span>
+            </div>
+          </button>
+          <button type="button" class="glass-card agent-card b2b-agent-card" role="option" aria-selected="false"
+            data-agent-id="b2b-chat" data-agent-name="Conversational Chatbot API" data-price-usd="0.001">
+            <span class="category">💬 Chat API</span>
+            <h3>Conversational Chatbot API</h3>
+            <p class="desc">Stream conversational agent calls billed per request via x402.</p>
+            <div class="price-row">
+              <span class="price-tag">$0.001 / request</span>
+              <span class="payout-tag">Batch ready</span>
+            </div>
+          </button>
+        </div>
+      </section>
 
       <div class="b2b-layout">
         <div class="b2b-col">
@@ -203,9 +244,11 @@
             <h3>Interactive API Simulator</h3>
             <span class="badge">x402 Playground</span>
           </header>
-          <p class="card-hint">Simulate 10 chatbot requests at $0.001 each. Balance deducts in real time with terminal-style x402 logs.</p>
+          <p class="card-hint" id="b2b-sim-hint">
+            Simulating 10 executions for <strong id="b2b-sim-agent-name">Email Generator Agent API</strong> at $<span id="b2b-sim-price">0.001</span> each. Balance deducts in real time with terminal-style x402 logs.
+          </p>
           <button type="button" class="btn btn-primary btn-wide" id="btn-simulate">
-            Simulate 10 Chatbot Requests ($0.001 each)
+            Simulate 10 Requests ($0.001 each)
           </button>
           <div class="terminal" id="api-terminal" aria-label="API simulator output">
             <div class="terminal-bar">
