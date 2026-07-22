@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PayPerAgent SOL — AI agents for pennies on Solana Devnet with official x402 micropayments." />
+  <title>PayPerAgent SOL · x402 Protocol Standard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- ========== Header ========== -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+          <path d="M6 10.5L16 5l10 5.5v11L16 27 6 21.5v-11z" stroke="url(#brandGrad)" stroke-width="1.6"/>
+          <path d="M11 16h10M16 11v10" stroke="#14F195" stroke-width="1.6" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="6" y1="5" x2="26" y2="27">
+              <stop stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-name">PayPerAgent SOL</h1>
+        <span class="brand-tag">x402 Protocol Standard</span>
+      </div>
+    </div>
+
+    <nav class="tab-nav" role="tablist" aria-label="Main views">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="b2c" id="tab-b2c">
+        <span class="tab-icon" aria-hidden="true">🛍️</span>
+        B2C Marketplace
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="b2b" id="tab-b2b">
+        <span class="tab-icon" aria-hidden="true">🏢</span>
+        B2B Developer API
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="btn-list-agent">+ List Your Agent</button>
+      <button type="button" class="btn btn-primary" id="btn-connect-wallet">
+        <span class="wallet-dot" aria-hidden="true"></span>
+        <span id="wallet-label">Connect Wallet</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ===================== B2C ===================== -->
+    <section id="panel-b2c" class="panel active" role="tabpanel" aria-labelledby="tab-b2c">
+
+      <!-- Hero Banner -->
+      <section class="hero reveal" id="hero">
+        <div class="hero-copy">
+          <p class="hero-pill">
+            <span class="pulse"></span>
+            Solana Devnet · Micro-payments · OpenAI Agents
+          </p>
+          <h2 class="hero-title">
+            AI Agents for <span class="gradient-text">pennies</span>, not subscriptions
+          </h2>
+          <p class="hero-sub">
+            Stop paying $20/month for tools you use twice. Run premium AI agents with
+            <strong>0.0005 SOL (~$0.10)</strong> per execution — verified on-chain, delivered instantly.
+          </p>
+
+          <div class="stat-row">
+            <article class="glass-card stat-card">
+              <span class="stat-value" data-count="12480" data-suffix="+">0</span>
+              <span class="stat-label">Total Micro-transactions</span>
+            </article>
+            <article class="glass-card stat-card">
+              <span class="stat-value" data-count="0.8" data-suffix="s" data-decimals="1">0</span>
+              <span class="stat-label">Avg. Execution Speed</span>
+            </article>
+            <article class="glass-card stat-card">
+              <span class="stat-value" data-count="90" data-suffix="%">0</span>
+              <span class="stat-label">Developer Payout Share</span>
+            </article>
+          </div>
+
+          <div class="feature-badges">
+            <span class="feature-badge">✓ No subscriptions</span>
+            <span class="feature-badge">✓ Phantom wallet</span>
+            <span class="feature-badge">✓ Instant AI results</span>
+            <span class="feature-badge">✓ Devnet — zero real cost</span>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#marketplace">Explore Agents →</a>
+            <a class="btn btn-ghost" href="https://faucet.solana.com" target="_blank" rel="noopener">Get Devnet SOL</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="how-section reveal" id="how-it-works">
+        <header class="section-head">
+          <p class="eyebrow">SIMPLE PROCESS</p>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-sub">
+            Three steps from wallet to verified AI output — no accounts, no subscriptions, no friction.
+          </p>
+        </header>
+        <div class="steps-grid">
+          <article class="glass-card step-card reveal">
+            <span class="step-num">01</span>
+            <h3>Connect Phantom Wallet</h3>
+            <p>Link Phantom wallet on Solana Devnet. Address and balance appear in header.</p>
+          </article>
+          <article class="glass-card step-card reveal">
+            <span class="step-num">02</span>
+            <h3>Select Agent &amp; Authorize Payment</h3>
+            <p>Pick an AI agent and approve micro-payment ($0.10 / 0.0005 SOL), settled on-chain.</p>
+          </article>
+          <article class="glass-card step-card reveal">
+            <span class="step-num">03</span>
+            <h3>Receive Verified AI Output</h3>
+            <p>Get production-ready results instantly. Copy or export with one click.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Marketplace -->
+      <section class="market-section" id="marketplace">
+        <header class="section-head reveal">
+          <div class="section-head-row">
+            <div>
+              <p class="eyebrow">B2C Marketplace</p>
+              <h2 class="section-title">Agent Marketplace</h2>
+              <p class="section-sub">Pay-per-run AI agents. Creators earn 90% direct to their Solana wallet.</p>
+            </div>
+            <div class="network-pill">
+              <span class="pulse"></span>
+              Devnet · api.devnet.solana.com
+            </div>
+          </div>
+        </header>
+        <div id="agent-grid" class="agent-grid" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <!-- ===================== B2B ===================== -->
+    <section id="panel-b2b" class="panel" role="tabpanel" aria-labelledby="tab-b2b" hidden>
+      <div class="hero-strip reveal">
+        <div>
+          <p class="eyebrow">Prepaid Micro-Deposit API</p>
+          <h2 class="section-title">Ship agentic APIs with<br /><span class="gradient-text">x402 prepaid balance.</span></h2>
+          <p class="section-sub">Top up SOL once. Every chatbot request deducts $0.001 via HTTP 402 payment handling — zero accounts, zero friction.</p>
+        </div>
+      </div>
+
+      <div class="b2b-layout">
+        <div class="b2b-col">
+          <article class="glass-card deposit-card reveal">
+            <header class="card-head">
+              <h3>Prepaid Deposit Balance</h3>
+              <span class="badge badge-sol">SOL Devnet</span>
+            </header>
+            <div class="balance-display">
+              <div class="balance-main">
+                <span id="deposit-sol" class="balance-value">0.000000</span>
+                <span class="balance-unit">SOL</span>
+              </div>
+              <div class="balance-usd">≈ $<span id="deposit-usd">0.00</span> USD</div>
+            </div>
+            <p class="card-hint">Top-up triggers a real Phantom Devnet transfer to the PayPerAgent treasury.</p>
+            <div class="topup-row">
+              <button type="button" class="btn btn-topup" data-sol="0.01" data-usd="2">+0.01 SOL ($2)</button>
+              <button type="button" class="btn btn-topup" data-sol="0.025" data-usd="5">+0.025 SOL ($5)</button>
+              <button type="button" class="btn btn-topup" data-sol="0.05" data-usd="10">+0.05 SOL ($10)</button>
+            </div>
+          </article>
+
+          <article class="glass-card reveal">
+            <header class="card-head">
+              <h3>API Key</h3>
+              <span class="badge badge-live">Live</span>
+            </header>
+            <div class="api-key-row">
+              <code id="api-key" class="mono">ppa_live_••••</code>
+              <button type="button" class="btn btn-sm" id="btn-copy-key">Copy</button>
+            </div>
+            <p class="card-hint">Include as <code class="inline-code">Authorization: Bearer &lt;key&gt;</code> on every request.</p>
+          </article>
+        </div>
+
+        <article class="glass-card simulator-card reveal">
+          <header class="card-head">
+            <h3>Interactive API Simulator</h3>
+            <span class="badge">x402 Playground</span>
+          </header>
+          <p class="card-hint">Simulate 10 chatbot requests at $0.001 each. Balance deducts in real time with terminal-style x402 logs.</p>
+          <button type="button" class="btn btn-primary btn-wide" id="btn-simulate">
+            Simulate 10 Chatbot Requests ($0.001 each)
+          </button>
+          <div class="terminal" id="api-terminal" aria-label="API simulator output">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+              <em>ppa · x402 stream</em>
+            </div>
+            <pre id="terminal-log" class="terminal-log mono">Awaiting simulation…</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Built for Superteam Georgia Hackathon · Solana Devnet</span>
+    <span class="footer-links">
+      <a href="https://x402.org" target="_blank" rel="noopener">x402.org</a>
+      <a href="https://pay.sh" target="_blank" rel="noopener">pay.sh</a>
+      <a href="https://faucet.solana.com" target="_blank" rel="noopener">Devnet Faucet</a>
+      <a href="https://explorer.solana.com/?cluster=devnet" target="_blank" rel="noopener">Explorer</a>
+    </span>
+  </footer>
+
+  <!-- ========== Run Agent Modal ========== -->
+  <div class="modal-backdrop" id="modal-run" hidden>
+    <div class="modal glass-card" role="dialog" aria-modal="true" aria-labelledby="run-title">
+      <button type="button" class="modal-close" data-close="modal-run" aria-label="Close">&times;</button>
+      <header class="modal-head">
+        <p class="eyebrow" id="run-category">Agent</p>
+        <h3 id="run-title">Run Agent</h3>
+        <p class="modal-price">
+          <span id="run-price-sol">0.0005 SOL</span>
+          <span class="muted"> · </span>
+          <span id="run-price-usd">$0.10</span>
+        </p>
+      </header>
+      <label class="field">
+        <span>Your Prompt</span>
+        <textarea id="run-prompt" rows="4" placeholder="Ask the agent anything…"></textarea>
+      </label>
+      <button type="button" class="btn btn-primary btn-wide" id="btn-pay-run">Pay &amp; Run</button>
+      <div id="run-status" class="run-status" hidden></div>
+      <div id="run-result" class="run-result" hidden>
+        <div class="result-head">
+          <strong>Agent Output</strong>
+          <button type="button" class="btn btn-sm" id="btn-copy-result">Copy</button>
+        </div>
+        <pre id="run-output" class="mono"></pre>
+        <div class="tx-row">
+          <span id="sig-badge" class="sig-badge" hidden>✓ On-chain verified</span>
+          <div id="run-tx-block" class="tx-block">
+            <span class="tx-label">Transaction signature</span>
+            <code id="run-tx-sig" class="mono tx-sig" hidden></code>
+            <a id="run-tx-link" class="tx-link" href="#" target="_blank" rel="noopener" hidden></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== List Agent Modal ========== -->
+  <div class="modal-backdrop" id="modal-list" hidden>
+    <div class="modal glass-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="list-title">
+      <button type="button" class="modal-close" data-close="modal-list" aria-label="Close">&times;</button>
+      <header class="modal-head">
+        <p class="eyebrow">Creator Economy</p>
+        <h3 id="list-title">List Your Agent</h3>
+        <p class="section-sub">Earn 90% of every run — paid directly to your Solana wallet on Devnet.</p>
+      </header>
+      <form id="form-list-agent" class="list-form" novalidate>
+        <label class="field">
+          <span>Agent Name</span>
+          <input type="text" id="list-name" required maxlength="64" placeholder="e.g. Cold Email Generator" />
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="list-category" required>
+            <option value="">Select category</option>
+            <option>Writing</option>
+            <option>Code</option>
+            <option>Marketing</option>
+            <option>Research</option>
+            <option>Support</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <textarea id="list-description" rows="3" required maxlength="280" placeholder="What does this agent do?"></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Price (SOL)</span>
+            <input type="number" id="list-price" required min="0.0001" step="0.0001" value="0.0005" />
+          </label>
+          <label class="field">
+            <span>Creator Wallet</span>
+            <input type="text" id="list-wallet" required class="mono" placeholder="Solana pubkey…" spellcheck="false" />
+          </label>
+        </div>
+        <label class="field">
+          <span>System Prompt</span>
+          <textarea id="list-system" rows="4" required placeholder="You are a helpful agent that…"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-wide">Publish to Marketplace</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
